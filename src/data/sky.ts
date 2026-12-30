@@ -1,0 +1,15 @@
+/** `thumb` is the close crop on the page; `photo` is the whole picture it opens. */
+export interface Shot { thumb: string; photo: string; id: string; name: string; note?: string }
+
+/**
+ * The deep-sky gallery: the latest photographs only, newest first, by Joydeep Mitra.
+ * The first few sit two to a row, so their thumbnails are cropped 5:4; the rest are square, three to a row.
+ */
+export const sky: Shot[] = [
+  { thumb: 't-california', photo: 'sky-california', id: 'NGC 1499', name: 'California Nebula', note: 'A long cloud of hydrogen in Perseus, about 1,000 light years away' },
+  { thumb: 't-pleiades', photo: 'sky-pleiades', id: 'M45', name: 'The Pleiades', note: 'The Seven Sisters and their blue dust, about 444 light years away' },
+  { thumb: 't-m42', photo: 'sky-m42', id: 'M42', name: 'Orion Nebula' },
+];
+
+/** How many lead, two to a row, so that the rows of three after them come out full. Three alone make one row. */
+export const lead = sky.length === 3 ? 0 : [6, 4, 2][sky.length % 3];

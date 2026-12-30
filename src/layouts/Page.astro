@@ -1,0 +1,51 @@
+---
+import '../styles/global.css';
+import Sign from '../components/Sign.astro';
+import Icon from '../components/Icon.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import Script from '../components/Script.astro';
+import { url } from '../data/url';
+interface Props { title: string; description: string; home?: string; /** A page with no header or footer: the magazine. */ alone?: boolean }
+const { title, description, home, alone = false } = Astro.props;
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#0C2230" />
+    <!-- Draft: keep search engines away. Remove this line when the site goes live. -->
+    <meta name="robots" content="noindex, nofollow" />
+    <link rel="icon" href={url('favicon.svg')} type="image/svg+xml" />
+    <link rel="preload" href={url('fonts/noto-serif-display.woff2')} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={url('fonts/newsreader-italic.woff2')} as="font" type="font/woff2" crossorigin />
+    <Fragment set:html={`<style>
+@font-face{font-family:"Noto Serif Display";font-weight:400 500;src:url(${url('fonts/noto-serif-display.woff2')}) format("woff2");font-display:swap}
+@font-face{font-family:Newsreader;font-weight:300 500;src:url(${url('fonts/newsreader.woff2')}) format("woff2");font-display:swap}
+@font-face{font-family:Newsreader;font-weight:300 500;font-style:italic;src:url(${url('fonts/newsreader-italic.woff2')}) format("woff2");font-display:swap}
+@font-face{font-family:Outfit;font-weight:100 900;src:url(${url('fonts/outfit.woff2')}) format("woff2");font-display:swap}
+</style>`} />
+    <script is:inline>document.documentElement.classList.add('js')</script>
+  </head>
+  <body>
+    {alone ? <main id="main"><slot /></main> : <Fragment>
+    <a class="skip" href="#main">Skip to the page</a>
+    <Header />
+    <main id="main"><slot /></main>
+    <Footer home={home} />
+    <dialog class="viewer" data-viewer aria-label="Photograph">
+      <img alt="" />
+      <p aria-live="polite"></p>
+      <small data-count></small>
+      <Sign to="to see more" />
+      <button type="button" data-prev aria-label="Previous photograph"><Icon name="caret-left" /></button>
+      <button type="button" data-next aria-label="Next photograph"><Icon name="caret-right" /></button>
+      <button type="button" data-close aria-label="Close" autofocus><Icon name="x" /></button>
+    </dialog>
+    <Script />
+    </Fragment>}
+  </body>
+</html>
